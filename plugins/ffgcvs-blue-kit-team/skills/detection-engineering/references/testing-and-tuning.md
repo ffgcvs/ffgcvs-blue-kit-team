@@ -32,8 +32,9 @@ Example (Sysmon-style JSON, Sigma generic fields):
 - Use the user's lab or test endpoint, never production endpoints, unless their change process
   approves it.
 - Atomic Red Team: reference the technique and test number (for example "T1059.001, the
-  encoded-command test") and let the user run it with Invoke-AtomicRedTeam in the lab. Check the
-  test's content before running; some tests download tools.
+  encoded-command test") and let the user run it in the lab with the Atomic Red Team execution
+  framework. Have the user review the test's content first, because some tests pull in extra
+  tooling.
 - Alternatively, reproduce the observable directly with inert content (Office → PowerShell can be
   simulated by a lab macro that runs the harmless encoded test command above).
 

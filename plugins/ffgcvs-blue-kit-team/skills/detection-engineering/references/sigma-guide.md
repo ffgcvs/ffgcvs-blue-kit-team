@@ -127,7 +127,7 @@ output before relying on it. Otherwise fall back to a native correlation (KQL `s
 
 ## Linting
 
-- `sigma check rule.yml` validates structure and ATT&CK tags (it downloads ATT&CK data, so it
+- `sigma check rule.yml` validates structure and ATT&CK tags (it fetches ATT&CK data, so it
   needs internet access).
 - Offline: `python3 -c "from sigma.collection import SigmaCollection; SigmaCollection.from_yaml(open('rule.yml').read())"`
   raises on structural errors.

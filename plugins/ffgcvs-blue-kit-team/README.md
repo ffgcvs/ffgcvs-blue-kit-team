@@ -30,8 +30,8 @@ claude plugin install ffgcvs-blue-kit-team@ffgcvs-plugins
 ```
 
 **Claude app (web or desktop)**: open Plugins, choose **Add > Add marketplace**, enter
-`ffgcvs/ffgcvs-blue-kit-team`, then add **ffgcvs-blue-kit-team**. Alternatively download a release zip of the
-`plugins/ffgcvs-blue-kit-team` folder and use **Add > Upload plugin**.
+`ffgcvs/ffgcvs-blue-kit-team`, then add **ffgcvs-blue-kit-team**. You can also zip the
+`plugins/ffgcvs-blue-kit-team` folder and add it with **Add > Upload plugin**.
 
 ## Usage examples
 
@@ -59,31 +59,36 @@ claude plugin install ffgcvs-blue-kit-team@ffgcvs-plugins
 
 ## What the plugin runs, sends and fetches
 
-The plugin has no hooks, no MCP servers and no install-time dependencies. It contains three
-scripts that Claude runs only when a skill calls for them:
+The plugin contains only Markdown, JSON and an icon. It has no hooks, no MCP servers, no scripts
+and no install-time dependencies. When you use a skill, Claude may:
 
-| Script | Runs | Network |
+| Action | When | What leaves your machine |
 |---|---|---|
-| `skills/vuln-triage/scripts/cve_lookup.py` | Python 3, standard library only | Sends the CVE IDs you ask about (nothing else) to three public services: `services.nvd.nist.gov` (NVD CVE API 2.0), `api.first.org` (FIRST EPSS API) and `www.cisa.gov` (CISA Known Exploited Vulnerabilities JSON feed). If `NVD_API_KEY` is set in your environment, it is sent only to NVD as the `apiKey` header that NVD's API expects. |
-| `skills/malware-analysis/scripts/triage.py` | Python 3, standard library; uses `pefile`, `ssdeep`, `tlsh` only if you already have them | None. Reads the file's bytes and writes `triage.json`, `triage.md` and `iocs.csv` to the output folder you choose. Never executes the file. |
-| `skills/malware-analysis/scripts/check_tools.sh` | Bash | None. Checks which analysis tools are on your `PATH`; installs nothing. |
-
-Elsewhere the skills may suggest SHA-256 hash lookups in threat-intelligence services you already
-use (for example VirusTotal or MalwareBazaar). Claude makes those lookups only with tools you have
-connected, and never uploads files.
+| Run read-only analysis commands (hashing, `file`, `strings`, and tools you already have such as capa, FLOSS or YARA) on a file you provide | Malware analysis, when a shell is available | Nothing. Samples are never executed or uploaded |
+| Look up CVE data on public services: NVD (`services.nvd.nist.gov`), FIRST EPSS (`api.first.org`) and the CISA Known Exploited Vulnerabilities catalog (`www.cisa.gov`) | Vulnerability triage, using the session's web tools | Only the CVE IDs you ask about |
+| Look up a file's SHA-256 in threat-intelligence services you have connected (for example VirusTotal or MalwareBazaar) | Malware analysis | Only the hash |
+| Write report, rule and test files to your working folder | All skills | Nothing |
 
 ## Optional local tools
 
-Nothing is required. On a machine with a shell, the skills use these when present and fall back to
-the bundled scripts and manual analysis when they are not:
+Nothing is required. On a machine with a shell, the skills use these when present and otherwise
+fall back to standard commands and manual analysis. Install them from their own documentation:
 
-```bash
-pip install pefile lief yara-python oletools dnfile flare-capa flare-floss sigma-cli
-sigma plugin install kusto secops splunk elasticsearch
-```
+| Tool | Used for | Documentation |
+|---|---|---|
+| capa | Capabilities mapped to ATT&CK and MBC | https://github.com/mandiant/capa |
+| FLOSS | Obfuscated and stack strings | https://github.com/mandiant/flare-floss |
+| YARA | Rule compiling and scanning | https://github.com/VirusTotal/yara |
+| oletools | Office macros and indicators | https://github.com/decalage2/oletools |
+| pefile, LIEF | PE/ELF/Mach-O parsing | https://github.com/erocarrera/pefile, https://lief.re |
+| Detect It Easy | Packer and compiler identification | https://github.com/horsicq/Detect-It-Easy |
+| Ghidra, rizin | Decompilation and disassembly | https://ghidra-sre.org, https://rizin.re |
+| sigma-cli and backends | Converting Sigma to KQL, SPL, YARA-L, ES\|QL, EQL | https://github.com/SigmaHQ/sigma-cli |
+| syft, grype, trivy, osv-scanner | SBOMs and dependency scanning | https://github.com/anchore/syft, https://github.com/anchore/grype, https://trivy.dev, https://github.com/google/osv-scanner |
 
-Run `bash skills/malware-analysis/scripts/check_tools.sh` to see what is installed. Sigma backends
-pin different pySigma versions; if pip reports conflicts, use one virtualenv per backend group.
+The project repository also has optional companion scripts in its `tools/` folder (CVE enrichment,
+static triage, tool check): https://github.com/ffgcvs/ffgcvs-blue-kit-team/tree/main/tools. They
+are not part of the plugin and are not installed with it.
 
 ## Structure
 
@@ -93,8 +98,8 @@ ffgcvs-blue-kit-team/
 ├── LICENSE
 ├── README.md
 └── skills/
-    ├── vuln-triage/            SKILL.md, references/, scripts/cve_lookup.py
-    ├── malware-analysis/       SKILL.md, references/, scripts/triage.py, scripts/check_tools.sh
+    ├── vuln-triage/            SKILL.md, references/
+    ├── malware-analysis/       SKILL.md, references/
     └── detection-engineering/  SKILL.md, references/
 ```
 

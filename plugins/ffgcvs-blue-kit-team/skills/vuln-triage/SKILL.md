@@ -32,11 +32,13 @@ the vendor's security contact or disclosure programme instead.
 1. Identify the CVE/GHSA/vendor ID, affected product, vulnerable versions, fixed versions,
    vulnerability class (CWE), preconditions (auth, config, feature flags, platform) and the
    vulnerable component (function, endpoint, module).
-2. Enrich with public data. When a shell with outbound HTTPS is available, run
-   `python3 <skill-dir>/scripts/cve_lookup.py CVE-ID [CVE-ID ...]` (skill-dir is this skill's base
-   directory). It returns NVD description and CVSS, FIRST EPSS score and percentile, and whether the
-   CVE is in the CISA Known Exploited Vulnerabilities catalog. Otherwise use web search or fetch on
-   the vendor advisory, NVD, GitHub advisory database and OSV.
+2. Enrich with public data using the session's web fetch or search tools: the NVD record
+   (description, CVSS vectors, CWE, references tagged Patch, Vendor Advisory or Exploit), the FIRST
+   EPSS score and percentile (record the date; it changes daily), and whether the CVE is in the
+   CISA Known Exploited Vulnerabilities catalog. Useful public endpoints, queried by CVE ID only:
+   `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<CVE>` and
+   `https://api.first.org/data/v1/epss?cve=<CVE>`, plus CISA's KEV catalog page. For libraries,
+   also read the GitHub advisory database and OSV entries.
 3. Read the vendor advisory and the fix commit or patch diff when available. The patch is the most
    reliable description of the precondition and the vulnerable code path.
 

@@ -2,9 +2,11 @@
 
 ## Converter commands (sigma-cli + pySigma backends)
 
+Install sigma-cli and the backends for your platforms (Kusto, SecOps, Splunk, Elasticsearch) by
+following the sigma-cli documentation at https://github.com/SigmaHQ/sigma-cli. Then check what is
+available with:
+
 ```bash
-pip install sigma-cli
-sigma plugin install kusto secops splunk elasticsearch   # or pip install pysigma-backend-<name>
 sigma list targets ; sigma list pipelines
 ```
 

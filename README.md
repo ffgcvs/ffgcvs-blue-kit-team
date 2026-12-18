@@ -30,6 +30,7 @@ fetches, is in [plugins/ffgcvs-blue-kit-team/README.md](plugins/ffgcvs-blue-kit-
 ```
 .claude-plugin/marketplace.json    marketplace catalogue
 plugins/ffgcvs-blue-kit-team/      the plugin
+tools/                             optional companion scripts (not part of the plugin)
 ```
 
 ## License
