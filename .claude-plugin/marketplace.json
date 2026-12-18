@@ -1,0 +1,15 @@
+{
+  "name": "ffgcvs-plugins",
+  "description": "Claude plugins by Felipe Goncalves",
+  "owner": {
+    "name": "Felipe Goncalves",
+    "url": "https://github.com/ffgcvs"
+  },
+  "plugins": [
+    {
+      "name": "ffgcvs-blue-kit-team",
+      "source": "./plugins/ffgcvs-blue-kit-team",
+      "description": "Vulnerability triage, malware analysis and detection engineering (Sigma, KQL, SPL, YARA-L, ES|QL/EQL, YARA) for systems you own or maintain."
+    }
+  ]
+}

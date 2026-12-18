@@ -1,0 +1,26 @@
+{
+  "name": "ffgcvs-blue-kit-team",
+  "version": "0.2.0",
+  "description": "Defensive security workflows for systems you own or maintain: vulnerability triage and verification, malware analysis and reverse engineering, and detection engineering for Microsoft Sentinel/Defender, Splunk, Google SecOps and Elastic, plus YARA.",
+  "author": {
+    "name": "Felipe Goncalves",
+    "url": "https://github.com/ffgcvs"
+  },
+  "homepage": "https://github.com/ffgcvs/ffgcvs-blue-kit-team",
+  "repository": "https://github.com/ffgcvs/ffgcvs-blue-kit-team",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "blue-team",
+    "vulnerability-management",
+    "malware-analysis",
+    "reverse-engineering",
+    "detection-engineering",
+    "sigma",
+    "yara",
+    "kql",
+    "spl",
+    "yara-l",
+    "esql"
+  ]
+}
